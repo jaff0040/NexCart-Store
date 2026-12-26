@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./utilities.css";
+@import "./auth.css";
+@import "./profile-toasts.css";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--nc-font);
+  background: var(--nc-page-bg);
+  color: var(--nc-text-primary);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--nc-primary-soft);
+  color: var(--nc-primary);
+}
+
+
+
+.Toastify__toast-container--top-right {
+  top: 90px !important;
+}
+
+
+@theme {
+  --font-sans: "Roboto", sans-serif;
+}

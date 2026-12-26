@@ -1,0 +1,917 @@
+/* =========================================
+   NEXCART STOREFRONT - DESIGN SYSTEM
+   Dark & Light Theme
+========================================= */
+
+/* =========================================
+   DARK THEME (DEFAULT)
+========================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --nc-bg-primary: #141F30;
+  --nc-bg-secondary: #202C43;
+  --nc-bg-card: #1A2338;
+  --nc-bg-elevated: #2A3550;
+  --nc-bg-hover: #202C43;
+
+  /* Brand */
+  --nc-primary: #00B8DB;
+  --nc-primary-hover: #0092B8;
+  --nc-primary-active: #0092B8;
+  --nc-primary-soft: rgba(0, 184, 219, 0.12);
+  --nc-primary-glow: rgba(0, 184, 219, 0.25);
+
+  /* Text */
+  --nc-text-primary: #F8FAFC;
+  --nc-text-secondary: #B6C0D0;
+  --nc-text-muted: #8B95A8;
+
+  /* Borders */
+  --nc-border: #2A3550;
+  --nc-border-hover: #3C4A65;
+
+  /* Status */
+  --nc-success: #00C950;
+  --nc-warning: #F0B100;
+  --nc-error: #FB2C36;
+  --nc-info: #00B8DB;
+  --nc-discount: #f97316;
+
+  /* Shadows */
+  --nc-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+
+  --nc-shadow-lg: 0 16px 45px rgba(0, 0, 0, 0.3);
+
+  /* Theme toggle */
+  --nc-toggle-bg: #1A2338;
+  --nc-toggle-border: #3C4A65;
+  --nc-toggle-icon-bg: rgba(0, 184, 219, 0.13);
+  --nc-toggle-glow: rgba(0, 184, 219, 0.2);
+  --nc-toggle-indicator-bg: rgba(0, 184, 219, 0.12);
+
+
+
+
+
+
+
+
+  /* Radius */
+  --nc-radius-sm: 8px;
+  --nc-radius-md: 12px;
+  --nc-radius-lg: 18px;
+  --nc-radius-xl: 24px;
+  --nc-radius-full: 999px;
+
+  /* Transitions */
+  --nc-transition-fast: 150ms ease;
+  --nc-transition: 220ms ease;
+  --nc-transition-smooth: 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  --nc-navbar-bg: #0C1525;
+  --nc-input-bg: #1A2338;
+  --nc-input-border: #64748B;
+  --nc-page-bg: 
+    radial-gradient(
+      ellipse at 12% 0%,
+      rgb(0 184 219 / 10%),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 95% 85%,
+      rgb(0 146 184 / 5%),
+      transparent 32%
+    ),
+    #141F30;
+  --nc-footer-bg: #0C1525;
+  --nc-navbar-shadow: 0 4px 20px rgb(0 0 0 / 25%);
+  --nc-nav-active-bg: rgb(0 184 219 / 13%);
+}
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --nc-bg-primary: #DCEAF7;
+  --nc-bg-secondary: #F8FAFC;
+  --nc-bg-card: #F7FCFF;
+  --nc-bg-elevated: #FFFFFF;
+  --nc-bg-hover: #E9F3FD;
+
+  /* Brand */
+  --nc-primary: #00B8DB;
+  --nc-primary-hover: #0092B8;
+  --nc-primary-active: #0092B8;
+  --nc-primary-soft: rgba(0, 184, 219, 0.1);
+  --nc-primary-glow: rgba(0, 184, 219, 0.18);
+
+  /* Text */
+  --nc-text-primary: #0F172B;
+  --nc-text-secondary: #585C63;
+  --nc-text-muted: #8B95A8;
+
+  /* Borders */
+  --nc-border: #A5B4C3;
+  --nc-border-hover: #D1E5F2;
+
+  /* Shadows */
+  --nc-shadow: 0 8px 30px rgba(16, 24, 40, 0.06);
+
+  --nc-shadow-lg: 0 16px 45px rgba(16, 24, 40, 0.1);
+
+  /* Theme toggle */
+  --nc-toggle-bg: #F7FCFF;
+  --nc-toggle-border: #A5B4C3;
+  --nc-toggle-icon-bg: rgba(0, 184, 219, 0.1);
+  --nc-toggle-glow: rgba(0, 184, 219, 0.15);
+  --nc-toggle-indicator-bg: rgba(0, 184, 219, 0.09);
+  --nc-navbar-bg: rgb(247 252 255 / 94%);
+  --nc-input-bg: #FFFFFF;
+  --nc-input-border: #8195A8;
+  --nc-page-bg: 
+    radial-gradient(
+      ellipse at 8% 0%,
+      rgb(0 184 219 / 7%),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 95% 90%,
+      rgb(0 146 184 / 4%),
+      transparent 32%
+    ),
+    #DCEAF7;
+  --nc-footer-bg: #F7FCFF;
+  --nc-navbar-shadow: 0 2px 16px rgb(15 23 43 / 4%);
+  --nc-nav-active-bg: #E9F3FD;
+}
+
+/* =========================================
+   GLOBAL THEME TRANSITIONS
+========================================= */
+
+html {
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--nc-bg-primary);
+  color: var(--nc-text-primary);
+
+  transition:
+    background-color var(--nc-transition),
+    color var(--nc-transition);
+}
+
+/* Optional reusable surface transition */
+
+.nc-theme-surface {
+  background-color: var(--nc-bg-card);
+  border-color: var(--nc-border);
+  color: var(--nc-text-primary);
+
+  transition:
+    background-color var(--nc-transition),
+    border-color var(--nc-transition),
+    color var(--nc-transition),
+    box-shadow var(--nc-transition);
+}
+
+/* Selection */
+
+::selection {
+  background: var(--nc-primary-soft);
+  color: var(--nc-primary);
+}
+
+@keyframes nc-badge-pop {
+  0% { transform: scale(0.65); opacity: 0.45; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* DASHBOARD PRIMARY BUTTON SYSTEM */
+
+:root {
+  --nc-button-text: #0F172B;
+  --nc-button-radius: 10px;
+
+  --nc-button-bg: #00B8DB;
+
+  --nc-button-hover-bg: #0092B8;
+
+  --nc-button-shadow:
+    0 4px 14px rgb(0 184 219 / 18%);
+
+  --nc-button-hover-shadow:
+    0 7px 20px rgb(0 184 219 / 25%);
+}
+
+/* Primary actions */
+
+:is(button, a)[class~="bg-[var(--nc-primary)]"],
+.nc-primary-button,
+.nc-login-button,
+.nc-newsletter-form button {
+  background: var(--nc-button-bg);
+  color: var(--nc-button-text);
+  border-radius: var(--nc-button-radius);
+  box-shadow: var(--nc-button-shadow);
+
+  transition:
+    background 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    opacity 200ms ease;
+}
+
+/* Hover */
+
+:is(button, a)[class~="bg-[var(--nc-primary)]"]:hover:not(:disabled):not([aria-disabled="true"]),
+.nc-primary-button:hover:not(:disabled),
+.nc-login-button:hover:not(:disabled),
+.nc-newsletter-form button:hover:not(:disabled) {
+  background: var(--nc-button-hover-bg);
+  color: var(--nc-button-text);
+  transform: none;
+  box-shadow: var(--nc-button-hover-shadow);
+  filter: none;
+}
+
+/* Pressed state */
+
+:is(button, a)[class~="bg-[var(--nc-primary)]"]:active,
+.nc-primary-button:active,
+.nc-login-button:active {
+  transform: none;
+}
+
+/* Disabled state */
+
+:is(button, a)[class~="bg-[var(--nc-primary)]"]:is(:disabled, [aria-disabled="true"]),
+.nc-primary-button:disabled,
+.nc-login-button:disabled,
+.nc-newsletter-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Keyboard accessibility */
+
+:is(button, a)[class~="bg-[var(--nc-primary)]"]:focus-visible,
+.nc-primary-button:focus-visible,
+.nc-login-button:focus-visible,
+.nc-newsletter-form button:focus-visible {
+  outline: 2px solid var(--nc-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(button, a)[class~="bg-[var(--nc-primary)]"],
+  .nc-primary-button,
+  .nc-login-button,
+  .nc-newsletter-form button {
+    transition: none;
+    transform: none;
+  }
+}
+
+
+
+/* GLOBAL BUTTON MOVEMENT RESET */
+
+button,
+button:hover,
+button:active,
+[role="button"],
+[role="button"]:hover,
+[role="button"]:active,
+a[class~="bg-[var(--nc-primary)]"],
+a[class~="bg-[var(--nc-primary)]"]:hover,
+a[class~="bg-[var(--nc-primary)]"]:active {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+  transition-property:
+    background-color,
+    color,
+    border-color,
+    box-shadow,
+    opacity !important;
+}
+
+
+
+/* DASHBOARD CARD DESIGN SYSTEM */
+
+:root {
+  --nc-card-radius: 16px;
+  --nc-card-border: #2A3550;
+
+  --nc-shadow-card:
+    0 6px 24px rgb(0 0 0 / 20%),
+    0 1px 3px rgb(0 0 0 / 15%);
+
+  --nc-shadow-card-hover:
+    0 12px 32px rgb(0 0 0 / 30%),
+    0 0 0 1px rgb(0 184 219 / 15%);
+}
+
+[data-theme="light"] {
+  --nc-card-border: #A5B4C3;
+
+  --nc-shadow-card:
+    0 4px 20px rgb(15 23 43 / 4%),
+    0 1px 3px rgb(15 23 43 / 3%);
+
+  --nc-shadow-card-hover:
+    0 12px 30px rgb(15 23 43 / 8%),
+    0 0 0 1px rgb(0 184 219 / 10%);
+}
+
+/* Shared card surfaces */
+
+.nc-dashboard-card {
+  background-color: var(--nc-bg-card);
+  border: 1px solid var(--nc-card-border);
+  border-radius: var(--nc-card-radius);
+  box-shadow: var(--nc-shadow-card);
+
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+/* Product cards */
+
+
+
+/* Keep product cards stationary */
+
+
+
+
+
+/* UNIFIED PRODUCT CARD HOVER */
+
+.nc-dashboard-product-card {
+  transform: translateY(0);
+  translate: none;
+  scale: none;
+
+  transition:
+    transform 300ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .nc-dashboard-product-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--nc-primary);
+
+    box-shadow:
+      0 0 0 2px var(--nc-primary),
+      var(--nc-shadow-card-hover);
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nc-dashboard-product-card {
+    transition: none;
+  }
+
+  .nc-dashboard-product-card:hover {
+    transform: none;
+  }
+
+}
+
+
+
+/* DASHBOARD INPUT AND FORM SYSTEM */
+
+:root {
+  --nc-input-bg: #1A2338;
+  --nc-input-text: #F8FAFC;
+  --nc-input-border: #64748B;
+  --nc-input-placeholder: #8B95A8;
+  --nc-input-focus: #00B8DB;
+  --nc-input-hover-border: #3C4A65;
+  --nc-input-radius: 10px;
+  --nc-input-focus-ring: 0 0 0 3px rgb(0 184 219 / 13%);
+}
+
+[data-theme="light"] {
+  --nc-input-bg: #FFFFFF;
+  --nc-input-text: #0F172B;
+  --nc-input-border: #8195A8;
+  --nc-input-placeholder: #8B95A8;
+  --nc-input-focus: #00B8DB;
+  --nc-input-hover-border: #D1E5F2;
+}
+
+/* Text inputs, selects and textareas */
+
+:is(
+  input:not([type]),
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="date"],
+  textarea,
+  select
+) {
+  background-color: var(--nc-input-bg);
+  color: var(--nc-input-text);
+  border-color: var(--nc-input-border);
+  border-radius: var(--nc-input-radius);
+
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+/* Placeholder */
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--nc-input-placeholder);
+  opacity: 1;
+}
+
+/* Hover */
+
+:is(
+  input:not([type]),
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="date"],
+  textarea,
+  select
+):hover:not(:disabled):not(:read-only),
+select:hover:not(:disabled) {
+  border-color: var(--nc-input-hover-border);
+}
+
+/* Focus */
+
+:is(
+  input:not([type]),
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="date"],
+  textarea,
+  select
+):focus {
+  border-color: var(--nc-input-focus);
+  box-shadow: var(--nc-input-focus-ring);
+  outline: none;
+}
+
+/* Existing validation errors */
+
+:is(input, textarea, select)[aria-invalid="true"] {
+  border-color: var(--nc-error);
+}
+
+:is(input, textarea, select)[aria-invalid="true"]:focus {
+  border-color: var(--nc-error);
+  box-shadow: 0 0 0 3px rgb(251 44 54 / 13%);
+}
+
+/* Disabled fields */
+
+:is(input, textarea, select):disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Checkboxes and radio buttons */
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--nc-primary);
+}
+
+/* Dropdown options */
+
+select option {
+  background-color: var(--nc-input-bg);
+  color: var(--nc-input-text);
+}
+
+/* UNIFIED SEARCH FIELD SURFACE */
+
+:root {
+  --nc-search-bg: #1A2338;
+  --nc-search-placeholder: #A7B4C8;
+}
+
+[data-theme="light"] {
+  --nc-search-bg: #FFFFFF;
+  --nc-search-placeholder: #667085;
+}
+
+.nc-unified-search {
+  background: var(--nc-search-bg) !important;
+  border-color: var(--nc-input-border) !important;
+}
+
+.nc-unified-search:focus-within {
+  border-color: var(--nc-primary) !important;
+  box-shadow: 0 0 0 3px rgb(0 184 219 / 10%);
+}
+
+.nc-unified-search > input,
+.nc-unified-search > input:hover,
+.nc-unified-search > input:focus {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: var(--nc-text-primary) !important;
+}
+
+.nc-unified-search > input::placeholder {
+  color: var(--nc-search-placeholder) !important;
+  opacity: 1;
+}
+
+.nc-unified-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.nc-unified-search > button {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.nc-unified-search > button:focus-visible {
+  outline: 2px solid var(--nc-primary);
+  outline-offset: -3px;
+}
+
+
+
+/* DASHBOARD ROBOTO TYPOGRAPHY */
+
+:root {
+  --nc-font: "Roboto", sans-serif;
+}
+
+html,
+body,
+#root {
+  font-family: var(--nc-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+
+
+/* GLOBAL BUTTON TYPOGRAPHY */
+
+button,
+[role="button"],
+a[class~="bg-[var(--nc-primary)]"],
+.nc-primary-button,
+.nc-login-button,
+.nc-newsletter-form button {
+  font-weight: 700 !important;
+}
+
+/* NAVBAR DARKER HOVER SYSTEM */
+
+:root {
+  --nc-navbar-link-hover: #354863;
+}
+
+[data-theme="light"] {
+  --nc-navbar-link-hover: #BDD8EB;
+}
+
+/* Navigation button hover and active state */
+
+header .nc-navbar-link:hover,
+header .nc-navbar-link[aria-current="page"] {
+  background-color: var(--nc-navbar-link-hover) !important;
+  color: var(--nc-text-primary) !important;
+}
+
+/* Keep navigation buttons stationary */
+
+header .nc-navbar-link {
+  font-weight: 700;
+  transform: none !important;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+/* Disable independent icon hover effects */
+
+header .nc-navbar-link > span:first-child,
+header .nc-navbar-link:hover > span:first-child,
+header .nc-navbar-link i,
+header .nc-navbar-link svg {
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+  transition: none !important;
+}
+
+/* NAVBAR ICON SIZE AND CENTER ALIGNMENT */
+
+header .nc-navbar-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 20px !important;
+  gap: 10px !important;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+header .nc-navbar-link > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  flex-shrink: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+header .nc-navbar-link i {
+  font-size: 20px !important;
+  line-height: 1;
+  margin: 0 !important;
+}
+
+header .nc-navbar-link svg {
+  width: 22px !important;
+  height: 22px !important;
+  flex-shrink: 0;
+}
+
+
+
+
+
+/* NAVBAR ICON AND TEXT COLORS */
+
+header .nc-navbar-link,
+header .nc-navbar-link:hover,
+header .nc-navbar-link[aria-current="page"],
+header .nc-navbar-link span,
+header .nc-navbar-link i,
+header .nc-navbar-link svg {
+  color: #007A99 !important;
+}
+
+
+
+
+
+
+/* NAVBAR LIGHT AND DARK COLOR CONTRAST */
+
+:root {
+  --nc-navbar-content-color: #67E8F9;
+}
+
+[data-theme="light"] {
+  --nc-navbar-content-color: #007A99;
+}
+
+header .nc-navbar-link,
+header .nc-navbar-link:hover,
+header .nc-navbar-link[aria-current="page"],
+header .nc-navbar-link:not([aria-current="page"]):hover,
+header .nc-navbar-link span,
+header .nc-navbar-link i,
+header .nc-navbar-link svg {
+  color: var(--nc-navbar-content-color) !important;
+}
+
+
+
+
+
+
+@media (max-width: 767px) {
+  header .nc-navbar-link {
+    padding-inline: 10px !important;
+    gap: 6px !important;
+  }
+}
+
+/* NAVBAR ACTIVE AND HOVER SEPARATION */
+
+header .nc-navbar-link:not([aria-current="page"]):hover {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 2px #90D5E5 !important;
+  color: #007A99 !important;
+  transform: none !important;
+}
+
+/* LARGER PRODUCT CARD IMAGES */
+
+.nc-dashboard-product-card [class~="group/gallery"] {
+  aspect-ratio: 1 / 1;
+}
+
+.nc-dashboard-product-card [class~="group/gallery"] img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px !important;
+}
+
+@media (max-width: 639px) {
+  .nc-dashboard-product-card [class~="group/gallery"] img {
+    padding: 4px !important;
+  }
+}
+
+
+
+
+/* SHOP SORT SELECT ARROW SPACING */
+
+select[aria-label="Sort products"] {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-left: 16px !important;
+  padding-right: 42px !important;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F172B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 18px;
+}
+
+/* DARK MODE ARROW */
+
+[data-theme="dark"] select[aria-label="Sort products"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* DARK MODE GLOBAL BORDER CONTRAST */
+
+html[data-theme="dark"] {
+  --nc-border: #8195A8;
+  --nc-border-hover: #A5B4C3;
+
+  --nc-card-border: #8195A8;
+  --nc-category-card-border: #8195A8;
+
+  --nc-input-border: #8195A8;
+  --nc-input-hover-border: #A5B4C3;
+
+  --nc-toggle-border: #8195A8;
+}
+
+/* SINGLE ROW RESPONSIVE NAVBAR */
+
+header .nc-navbar-row {
+  flex-wrap: nowrap;
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+
+  header .nc-navbar-row {
+    gap: 8px !important;
+    padding-inline: 12px !important;
+  }
+
+  header .nc-navbar-navigation {
+    gap: 2px !important;
+    border: none !important;
+    padding-top: 0 !important;
+  }
+
+  header .nc-navbar-link {
+    padding-inline: 8px !important;
+    gap: 5px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+
+  header .nc-navbar-link > span:first-child {
+    width: 20px !important;
+    min-width: 20px !important;
+    height: 20px !important;
+  }
+
+  header .nc-navbar-link i {
+    font-size: 18px !important;
+  }
+
+  header .nc-navbar-link svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  header .nc-navbar-actions {
+    gap: 5px !important;
+  }
+
+  header .nc-navbar-actions button,
+  header .nc-navbar-actions a {
+    padding: 6px !important;
+  }
+
+  header .nc-navbar-actions svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  header .nc-navbar-row > a:first-child {
+    max-width: 130px;
+    flex-shrink: 1;
+  }
+
+  header .nc-navbar-row > a:first-child img {
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
+
+/* PROFILE WARNING COLOR CONTRAST */
+
+:root {
+  --nc-profile-warning-text: #FCD34D;
+  --nc-profile-warning-bg: #382E1B;
+  --nc-profile-warning-border: #92702C;
+}
+
+[data-theme="light"] {
+  --nc-profile-warning-text: #92400E;
+  --nc-profile-warning-bg: #FFF3D6;
+  --nc-profile-warning-border: #D4A34A;
+}
